@@ -1,8 +1,7 @@
 package org.airtribe.AuthenticationAuthorization.util;
 
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.*;
+import io.jsonwebtoken.security.SignatureException;
 import org.airtribe.AuthenticationAuthorization.entity.User;
 
 import java.util.Date;
@@ -19,10 +18,34 @@ public class JwtUtil {
     }
 
     public static Claims validateSignedToken(String jwtToken) {
-        Claims claims = Jwts.parser()
-                .setSigningKey("belairtribebelairtribebelairtribebelairtribebelairtribebelairtribe")
-                .build().parseClaimsJws(jwtToken).getBody();
-        System.out.println("Claims"+claims);
-        return claims;
+        try{
+            Claims claims = Jwts.parser()
+                    .setSigningKey("belairtribebelairtribebelairtribebelairtribebelairtribebelairtribe")
+                    .build().parseClaimsJws(jwtToken).getBody();
+            System.out.println("Claims"+claims);
+            return claims;
+        }catch (ExpiredJwtException e) {
+            System.out.println("Token expired: " + e.getMessage());
+            return null;
+        } catch (UnsupportedJwtException e) {
+            System.out.println("Unsupported JWT: " + e.getMessage());
+            return null;
+        } catch (MalformedJwtException e) {
+            System.out.println("Malformed JWT: " + e.getMessage());
+            return null;
+        } catch (SecurityException e) {
+            System.out.println("Invalid signature: " + e.getMessage());
+            return null;
+        } catch (SignatureException e) {
+            System.out.println("Signature validation failed: " + e.getMessage());
+            return null;
+        } catch (IllegalArgumentException e) {
+            System.out.println("Illegal argument: " + e.getMessage());
+            return null;
+        } catch (JwtException e) {
+            System.out.println("General JWT error: " + e.getMessage());
+            return null;
+        }
+
     }
 }
