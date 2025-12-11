@@ -18,7 +18,7 @@ public class AuthConfig {
         try{
             httpSecurity.csrf(csrf -> csrf.disable())
                     .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                            .requestMatchers("/register")
+                            .requestMatchers("/register","/verifyRegistrationToken","/signin","/test")
                             .permitAll()
                             .anyRequest()
                             .authenticated())
